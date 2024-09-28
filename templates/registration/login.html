@@ -1,0 +1,62 @@
+{% extends 'base/login_logout_base.html' %}
+{% block content %}
+    {% load static %}
+    {% load widget_tweaks %}
+
+    <div class="page-header">
+        <div class="page-header-image" style="background-image:url('{% static 'assets/images/login.jpg' %}')"></div>
+        <div class="container">
+            <div class="col-md-12 content-center">
+                <div class="card-plain">
+
+                    <!-- form begins -->
+                    <form action="{% url 'core:mylogin' %}" method="post" id="login-form">
+                            {% csrf_token %}  
+                            <input type="hidden" name="next" value="{{ next }}"/>
+
+                        <!-- header -->
+                        <div class="header">
+                            <div class="logo-container">
+                                <img src="{% static 'assets/images/logo.svg' %}" alt="">
+                            </div>
+                            <h5>Login</h5>
+                            <span>Select Department</span>
+                        </div>
+
+                        <div class="content">
+                            <!-- choose department -->
+                            <div class="input-group">
+                                <label class="input-group-text shadow" for="searchIN">Department</label>
+                                {% render_field form.staff_department id='searchIN' class='form-select' %}
+                            </div>
+
+                            <!-- user_id -->
+                            <div class="input-group">
+                                {{ form.password.errors }}
+                                <div class="input-group">
+                                    {% render_field form.user_ID type='text' id='User_ID' class='form-control' placeholder='ID' %}
+                                    <span class="input-group-addon">
+                                        <i class="zmdi zmdi-account-circle"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            
+                            
+                            <!-- password -->
+                            
+                            <div class="input-group">
+                                {{ form.password.errors }}
+                                {% render_field form.password id='password' type='password' class='form-control' placeholder='password' %}
+                                <span class="input-group-addon"><i class="zmdi zmdi-lock"></i></span>
+                            </div>
+                            
+                        </div>
+                  
+                        
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
