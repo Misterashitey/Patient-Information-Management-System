@@ -1,0 +1,61 @@
+{% extends 'base/base_doctors.html' %}
+{% block content %}
+	
+    
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="widget-area-2 proclinic-box-shadow min-h200">
+                    <h3 class="widget-title"></h3>
+                                
+                    {% if all_med_records %}
+                        <h3 class="widget-title">List of Records</h3>
+                        <div class="table-responsive mb-3">
+                            <table id="tableId" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                      
+                                        <th>Appointment Date</th>
+                                        <th>Patient Name</th>
+                                        <th>Doctor </th>
+                                        <th>Problem</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for med_rec in all_med_records %}
+                                    
+                                
+                                        <tr>
+                                            <td>{{ med_rec.appointment_date }}</td>
+                                            
+                                            
+                                            <td style="color: blue">
+                                                <a href="{% url 'doctors:medical_record_detail'   med_rec.token_number %}">
+                                                     {{ med_rec.patient_name | title }}
+                                                </a>
+                                               
+                                            </td>
+                                            
+                                            
+                                            <td>{{ med_rec.doctor_and_dpt }}</td>
+                                            <td>{{ med_rec.problem }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+
+                            </table>
+                        </div>
+
+                        <nav aria-label="Page navigation example">
+                            <ul class="pagination justify-content-center export-pagination">
+                            </ul>
+                        </nav>
+                    {% else %}
+                        <p>No patients found.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+{% endblock %}

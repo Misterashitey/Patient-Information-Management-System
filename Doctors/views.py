@@ -1,6 +1,134 @@
-from django.http import HttpResponse
-from django.shortcuts import render
+from django.contrib import messages
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
+from Patients.models import Patients, Medical_Record
+from Receptionists.forms import search_patient_form
+from Opd.models import Appointments_To_Doctor
+from django.db.models import QuerySet
+from Patients.forms import Diagnoses_observations_medication_form
+from Receptionists.models import Appointments_To_Doc, Appointments_To_Opd
+
 
 # Create your views here.
+
+
+@login_required
 def doctors_dashboard(request):
-    return HttpResponse("<h1>Doctors Dashboard</h1>")
+    search_text = request.GET.get("search", "")
+
+    # Create a form instance with the GET parameters
+    form = search_patient_form(request.GET)
+
+    # Check if the form is valid
+    if form.is_valid() and form.cleaned_data["search"]:
+        search = form.cleaned_data["search"]
+        search_in = form.cleaned_data.get("name_or_id")
+
+        # Searching with id number
+        if search_in == "identification_number":
+            persons = Patients.objects.filter(patient_id__icontains=search)
+            if persons.exists():
+                # Convert queryset to a list
+                persons_list = list(persons)
+                return render(
+                    request,
+                    "doctors/doctor_dashboard.html",
+                    {
+                        "patients": persons_list,
+                        "form": form,
+                        "search_text": search_text,
+
+                    },
+                )
+            else:
+                return render(
+                    request,
+                    "doctors/doctor_dashboard.html",
+                    {"patients": "", "form": form, "search_text": search_text},
+                )
+
+        # Searching with name
+        if search_in == "name":
+            persons: QuerySet[Patients] = Patients.objects.filter(name__icontains=search)
+            if persons.exists():
+                # Convert queryset to a list
+                people_list = list(persons)
+                return render(
+                    request,
+                    "doctors/doctor_dashboard.html",
+                    {"patients": people_list, "form": form, "search_text": search_text}
+                )
+            else:
+                return render(
+                    request,
+                    "doctors/doctor_dashboard.html",
+                    {"patients": "", "form": form, "search_text": search_text},
+                )
+        raise PermissionDenied("Invalid search criteria")
+
+    # Handle case where the form is not valid or no search query is provided
+    return render(
+        request, "doctors/doctor_dashboard.html", {"form": form, "search_text": search_text}
+    )
+
+
+
+def fetch_appointments(request, appt_type):
+    if appt_type == "fet_fro_opd":
+        all_appointments = Appointments_To_Doctor.objects.filter(doctor_and_dpt__doctor_user=request.user, status=False)
+        context = {'all_appointments': all_appointments}
+        return render(request, 'doctors/appts_fro_opd.html', context)
+    elif appt_type == 'fet_fro_rec':
+        all_appointments = Appointments_To_Doc.objects.filter(doc_person__doctor_user=request.user, status=False)
+        context = {'all_appointments': all_appointments}
+        return render(request, 'doctors/appts_fro_rec.html', context)
+
+
+
+# the detail of an individual patient's appt/notification
+def fetch_single_note_detail(request, note_type, token_number):
+    if note_type == "not_fro_opd":
+        if request.method == 'POST':
+            form = Diagnoses_observations_medication_form(request.POST)
+            if form.is_valid():
+                Medical_Record.objects.filter(token_number=token_number).update(
+                    diagnose=form.cleaned_data["diagnose"],
+                    observation=form.cleaned_data["observation"],
+                    drug = form.cleaned_data['drug'],
+                    status = True
+
+            )
+
+                appt = get_object_or_404(Appointments_To_Doctor, token_number=token_number)
+                appt.status = True
+                appt.save()
+                messages.success(request, 'Patient re-directed to the pharmacy ')
+                return redirect('doctors:doctors_dashboard')
+
+        else:
+            form = Diagnoses_observations_medication_form()
+            notification = get_object_or_404(Appointments_To_Doctor, token_number=token_number)
+            context = {'notification': notification, 'form': form}
+            return render(request, 'doctors/not_fro_opd_detail.html', context)
+
+
+def access_medical_records(request, patient_id):
+    all_med_records = Medical_Record.objects.filter(patient_id=patient_id)
+    context = {'all_med_records': all_med_records}
+    return render(request, 'doctors/med_rec_list.html', context)
+
+
+def medical_record_detail(request, token_number):
+    detailed_med_record = Medical_Record.objects.get(token_number=token_number)
+    context = {'detailed_med_record': detailed_med_record}
+    return render(request, 'doctors/med_rec_detail.html', context)
+
+
+def click_to_complete(request, token_number,  appt_type, ):
+    if appt_type == 'fet_fro_rec':
+        appt_to_complete = get_object_or_404(Appointments_To_Doc, token_number=token_number)
+        appt_to_complete.status = True
+        appt_to_complete.save()
+        messages.success(request, 'Successfully completed the Appointment')
+        return redirect('doctors:fetch_appointments', appt_type= appt_type)

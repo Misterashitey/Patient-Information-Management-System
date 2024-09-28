@@ -1,0 +1,128 @@
+{% extends 'base/base_doctors.html' %}
+{% block content %}
+    {% load widget_tweaks %}
+
+			<!-- Main Content -->
+			<div class="container">
+
+				<div class="row">
+					<!-- Widget Item -->
+					<div class="col-md-12">
+						<div class="widget-area-2 proclinic-box-shadow">
+							<h3 class="widget-title">Appointment Detail for <em>{{ notification.patient_name }}</em> <button type="button" onclick="location.href='{% url 'doctors:access_medical_records' notification.patient_id %}'"  class="btn btn-primary btn-lg">Access Patient Medical Records</button></h3> 
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <table class="table table-bordered">
+                                        <tr>
+                                            <td><label for="patient-id">Patient ID</label></td>
+                                            <td>{{ notification.patient_id }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><label for="patient-name">Patient Name</label></td>
+                                            <td>{{ notification.patient_name }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><label for="department">Appointment Date</label></td>
+                                            <td>{{ notification.appointment_date }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><label for="doctor-name">Doctor Name</label></td>
+                                            <td>Dr. {{ notification.doctor_and_dpt }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><label >Problem</label></td>
+                                            <td>{{ notification.problem }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><label for="discharge-date">Time</label></td>
+                                            <td>{{ notification.time_slot }}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-md-6">
+                                    <table class="table table-bordered">
+                                        <tr>
+                                            <td><label for="service-name">Blood Pressure</label></td>
+                                            <td>{{ notification.blood_pressure }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><label for="treatment-cost">Weight</label></td>
+                                            <td>{{ notification.weight }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><label for="discount">Token number</label></td>
+                                            <td>{{ notification.token_number }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><label for="advance-paid">Body Temperature</label></td>
+                                            <td>{{ notification.body_temperature }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><label for="payment-type">Heart Rate</label></td>
+                                            <td>{{ notification.heart_rate }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><label for="card-check">Respiratory Rate</label></td>
+                                            <td>{{ notification.respiratory_rate }}</td>
+                                        </tr>
+                                    </table>
+
+<!--  -->
+
+
+                                </div>
+                <!--  first form for Diagnoses and Observations / Prescribe Medication  -->
+                            <form method="post" action="{% url 'doctors:notification_detail' 'not_fro_opd'  notification.token_number  %}">
+                                {% csrf_token %}
+                                
+								<div class="form-row">
+
+                                    <!-- heading -->
+                                    <div class="form-group col-md-12">
+										<h4>Diagnoses and Observations / Prescribe Medication </h4>
+                                    </div>
+
+                                    <!-- Diagnoses -->
+                                    <div class="form-group col-md-6">
+										<label for="diagnoses">Diagnoses</label>
+                                        {% render_field form.diagnose class='form-control' type='text' placeholder="Diagnose" id="diagnose"%}
+                                    
+                                    </div>
+
+                                    <!-- Observations -->
+                                    <div class="form-group col-md-6">
+										<label for="observation">Observations</label>
+                                        {% render_field form.observation class='form-control' type='text' placeholder="Enter observation" id="observation"%}
+                                    </div>
+
+                                    <!-- Medications -->
+                                    <div class="form-group col-md-3">
+										<label for="drug">Drug</label>
+                                        {% render_field form.drug class='form-control' type='text' placeholder="drug" id="observation"%}
+                                
+                                    </div>
+                                    
+                                </div>
+                                <hr>
+                                <div class="form-group col-md-6 mb-3">
+										<button type="submit" class="btn btn-primary btn-lg">Submit</button>
+									</div>
+                            </form>
+                                <!--  first form ends -->
+
+
+
+
+                           </div>
+
+						</div>
+
+				</div>
+			</div>
+					</div>
+					<!-- /Widget Item -->
+
+
+			<!-- /Main Content -->
+			{% endblock %}

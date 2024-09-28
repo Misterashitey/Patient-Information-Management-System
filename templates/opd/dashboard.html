@@ -1,4 +1,5 @@
 {% extends 'base/base_opd.html' %}
+{% load custom_TAGS %}
 {% load widget_tweaks %}
 {% block content %}
 
@@ -17,7 +18,7 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="widget-area-2 proclinic-box-shadow min-h200">
-                    <h3 class="widget-title">Today</h3>
+                    <h3 class="widget-title">Search Patient</h3>
                     
                     <!-- form begins-->
                     <form action="{% url 'opd:opd_dashboard' %}" id="mainform" method="GET">
@@ -38,8 +39,8 @@
 
                         <button type="submit" name="submit" value="submit" class="btn btn-dark">Search</button>
                     </form>
-                    <p>YOu have {{ num }} notifications</p>
-                    {{ all_notes }}
+                    <p>You have ({% appts_from_records_to_opd %}) notification(s)</p>
+                
 
                     <p>You searched for: <em>{{ search_text }}</em></p>
                     <hr>
