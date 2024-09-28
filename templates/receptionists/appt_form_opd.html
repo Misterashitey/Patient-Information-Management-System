@@ -1,0 +1,102 @@
+{% extends 'base/receptionists_base.html' %}
+{% load widget_tweaks %}
+
+{% block page_title %}
+<!-- Page Title -->
+<div class="container mt-0">
+    <div class="row breadcrumb-bar">
+        <div class="col-md-6">
+            <h3 class="block-title">Book Appointment to OPD</h3>
+        </div>
+    </div>
+</div>
+<!--end page title-->
+{% endblock %}
+
+{% block content %}
+<!-- Main Content -->
+<form method="post" action="{% url 'receptionists:book_appointment' 'boo_to_opd' %}">
+    {% csrf_token %}
+
+    <div class="container">
+        <div class="row">
+            <!-- Widget Item -->
+            <div class="col-md-11.8">
+                <div class="widget-area-2 proclinic-box-shadow">
+                    <h3 class="widget-title">Fill form</h3>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <tbody>
+                            
+                            <!-- patient id -->
+                                <tr>
+                                    <!-- Display the Patient ID -->
+                                    <td><strong>Patient ID</strong></td>
+                                    <td>{{ id_number }}</td>
+                                 <input type="hidden" value="{{ id_number }}" name="patient_id">
+                                </tr>
+                                
+                            
+                            
+                                  <!-- patient name -->
+                                    <tr>
+                                        <td><strong>Patient Name</strong></td>
+                                        <td>{{ name|title }}</td>
+                                        <input type="hidden" value="{{ name }}" name="patient_name">
+                                    </tr>
+
+                               <!-- appointment time -->
+                                <tr>
+                                    <td><strong>Time slot</strong></td>
+                                    <td>{% render_field form.time_slot class='form-control' type='text' %}</td>
+                                </tr>
+                                                            
+                                    <!-- auto token -->
+                               <tr>
+                                    <td><strong>Token Number <small>(Auto Generated)</small></strong></td>
+                                    <td>{{ token }}</td>
+                                   <input type="hidden" value="{{ token }}" name="token_number">
+                                    
+                                </tr>
+                                
+                                
+                                <tr>
+                                    <td><strong>Appointment Date</strong></td>
+                                    <td>{% render_field form.appointment_date type='date' class='form-control' %}</td>
+                                </tr>
+
+                                <tr>
+                                    <td><strong>Problem / Note</strong></td>
+                                    <td>{% render_field form.info class='form-control' type='textarea' %}</td>
+                                </tr>
+                            
+                                <tr>
+                                    <td><strong>OPD personnel</strong></td>
+                                    <td>{% render_field form.opd_person class='form-control' type='textarea' %}</td>
+                                </tr>
+                            
+                            
+                            
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- /Widget Item -->
+
+        					
+								
+							</div>
+						</div>
+    
+					<!-- /Widget Item -->
+        <div class="form-group mt-1 d-md-flex justify-content-md-center">
+            <button type="submit" class="btn btn-primary btn-lg">Confirm Booking</button>
+        </div>
+    
+
+    
+
+    <!-- /Main Content -->
+</form>
+{% endblock %}
