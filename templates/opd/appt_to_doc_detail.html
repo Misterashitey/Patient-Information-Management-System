@@ -1,0 +1,140 @@
+{% extends 'base/base_opd.html' %}
+
+
+{% load static %}
+
+
+{% block page_title %}
+<!-- Page Title -->
+<div class="container mt-0">
+  <div class="row breadcrumb-bar">
+	<div class="col-md-6">
+	  <h3 class="block-title">Appointment Details</h3>
+	</div>
+  </div>
+</div>
+<!--end page title-->
+{% endblock %}
+
+
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+
+    
+<div style="width: 45%;" class="alert alert-success alert-dismissible fade show" role="alert">
+  <strong>{{ message }} </strong>  
+  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    <span aria-hidden="true">×</span>
+  </button>
+</div>
+     
+    {% endfor %}
+  {% endif %}
+			<!-- Main Content -->
+			<div class="container">
+                <div class="row">
+                    <!-- Widget Item -->
+                    <div class="col-md-12">
+                        <div class="widget-area-2 proclinic-box-shadow">
+                            <h3 class="widget-title">Appointment Details</h3>
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped">
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Patient ID</strong></td>
+                                            <td>{{ appointment.patient_id }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Department</strong></td>
+                                            <td>{{doctor.department}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Doctor Name here hhhh</strong></td>
+                                            <td>{{appointment.doctor_and_dpt}} </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Appointment Date</strong></td>
+                                            <td>{{ appointment.appointment_date }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Time Slot </strong></td>
+                                            <td>{{ appointment.time_slot }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Token Number </strong></td>
+                                            <td>{{ appointment.token_number }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Problem</strong></td>
+                                            <td>{{ appointment.problem }}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                        
+								<!--Export links-->
+								<nav aria-label="Page navigation example">
+									<ul class="pagination justify-content-center export-pagination">
+										<li class="page-item">
+                                            
+											<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModal">
+                                              Cancel Appointment
+                                            </button>
+										</li>
+                                        
+
+                                        
+										<li class="page-item">
+											<a class="page-link" href="{% url 'opd:edit_appointment' appointment.token_number  %}">
+                                                <span class=""></span>Reschedule Appointment</a>
+										</li>
+
+
+									</ul>
+								</nav>
+                                
+                                <!-- /Export links-->     
+                                
+                                <!-- Button trigger modal -->
+
+
+<!-- Modal -->  <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Are you sure?</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                          <span aria-hidden="true">&times;</span>
+                        </button>
+                      </div>
+                      <div class="modal-body">
+                        Canceling this appointment cannot be undone and it will be permanently removed.
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Back</button>
+                        
+                        <!-- Form to submit deletion -->
+                        <form method="post" action="{% url 'opd:delete_appointment' appointment.token_number 'del_to_doc' %}" style="display: inline;">
+                          {% csrf_token %}
+                          <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                        
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                         
+                                
+                                <!-- /Export links-->
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /Widget Item -->
+                </div>
+			</div>
+			<!-- /Main Content -->
+
+			{% endblock %}
+			

@@ -1,0 +1,61 @@
+
+from django import template
+from Receptionists.models import Appointments_To_Opd, Appointments_To_Doc
+from Opd.models import Appointments_To_Doctor
+
+register = template.Library()
+
+######### all appts to opd ################
+
+## NOTIFICATIONS (from records)
+@register.simple_tag(takes_context=True)
+def appts_from_records_to_opd(context):
+    request = context['request']
+    all_appts = Appointments_To_Opd.objects.filter(opd_person__opd_user=request.user, status=False)
+    num_appt_records_to_opd = all_appts.count()
+    return num_appt_records_to_opd
+
+
+
+
+############################### All appts to doc #########################
+
+## NOTIFICATIONS (from records )
+@register.simple_tag(takes_context=True)
+def appts_from_records_to_doc(context):
+    request = context['request']
+    all_appts = Appointments_To_Doc.objects.filter(doc_person__doctor_user=request.user, status=False)
+    num_appt_records_to_doc = all_appts.count()
+    return num_appt_records_to_doc
+
+# NOTIFICATIONS (from opd)
+@register.simple_tag(takes_context=True)
+def appts_from_opd_to_doc(context):
+    request = context['request']
+    all_appts = Appointments_To_Doctor.objects.filter(doctor_and_dpt__doctor_user=request.user, status=False)
+    num_appt_opd_to_doc = all_appts.count()
+    return num_appt_opd_to_doc
+
+# all nots to doc
+@register.simple_tag(takes_context=True)
+def all_appts_doc(context):
+    request = context['request']
+    appts_from_opd = Appointments_To_Doctor.objects.filter(doctor_and_dpt__doctor_user=request.user, status=False)
+    num_appts_opd = appts_from_opd.count()
+    appts_from_records = Appointments_To_Doc.objects.filter(doc_person__doctor_user=request.user, status=False)
+    num_appts_records = appts_from_records.count()
+    return num_appts_records + num_appts_opd
+
+
+
+
+# THE NAME THAT APPEARS WHEN YOU LOG IN
+@register.simple_tag(takes_context=True)
+def staff_name(context):
+    request =  context['request']
+    first_name =  request.user.first_name
+    last_name = request.user.last_name
+    return f"{first_name.title()} {last_name.title()}"
+
+
+

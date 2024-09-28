@@ -1,0 +1,82 @@
+{% extends 'base/base_opd.html' %}
+{% block content %}
+
+			<!-- Main Content -->
+			<div class="container">
+
+				<div class="row">
+					<!-- Widget Item -->
+					<div class="col-md-12">
+						<div class="widget-area-2 proclinic-box-shadow">
+							<h3 class="widget-title">Appointments for <em>{{ patient.name }}</em> with id {{ patient.patient_id }} </h3>
+							<div class="table-responsive mb-3">
+
+								{% if all_appointments %}
+								<table id="tableId" class="table table-bordered table-striped">
+									<thead>
+										<tr>
+
+										
+											<th>Token Number</th>
+                                            <th>Date</th>
+                                            <th>Time</th>
+											
+											<th>Doctor Name</th>
+                                          
+                                            <th>Status</th>
+										</tr>
+									</thead>
+									<tbody>
+                                    {% for appointment in all_appointments %}
+<tr>
+    <td>{{ appointment.token_number }}</td>
+    <td>{{ appointment.appointment_date }}</td>
+    <td>{{ appointment.time_slot }}</td>
+    <td>{{ appointment.doctor_and_dpt }}</td>
+    
+    <td>
+        {% if appointment.status %}
+        <span class="badge badge-success">Complete</span>
+        {% else %}
+        pending
+        <a href="{% url 'opd:appointment_details' appointment.token_number 'det_to_doc' %}">
+            <span class="badge badge-warning"> Details</span>
+        </a>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+
+									</tbody>
+								</table>
+							{% else %}
+								<em>No Appointments made</em>
+							{% endif %}
+							
+								<!--Export links-->
+								<nav aria-label="Page navigation example">
+									<ul class="pagination justify-content-center export-pagination">
+										<li class="page-item">
+											<a class="page-link" href="#"><span class="ti-download"></span> csv</a>
+										</li>
+										<li class="page-item">
+											<a class="page-link" href="#"><span class="ti-printer"></span>  print</a>
+										</li>
+										<li class="page-item">
+											<a class="page-link" href="#"><span class="ti-file"></span> PDF</a>
+										</li>
+										<li class="page-item">
+											<a class="page-link" href="#"><span class="ti-align-justify"></span> Excel</a>
+										</li>
+									</ul>
+								</nav>
+								<!-- /Export links-->
+							
+							</div>
+						</div>
+					</div>
+					<!-- /Widget Item -->
+				</div>
+			</div>
+			<!-- /Main Content -->
+			{% endblock %}

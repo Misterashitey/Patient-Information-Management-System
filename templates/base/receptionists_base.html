@@ -151,7 +151,15 @@
 										<a href="#"><i class="icon-user1"></i> My Profile</a>
 										<a href="#"><i class="icon-settings1"></i> Account Settings</a>
 										<a href="#"><i class="icon-activity"></i> Activity Logs</a>
-										<a href="#"><i class="icon-log-out1"></i> Sign Out</a>
+                                        
+                                        <a class="icon-log-out1"  onclick="document.getElementById('logout-form').submit();"> <span class="icon-log-out1"></span> Logout </a>
+                                        <form id="logout-form" method="post" action="{% url 'core:logout' %}" style="display: none;">
+                                            {% csrf_token %}
+                                        </form>
+                                        
+                                        
+                                        
+                                        
 									</div>
 								</div>
 							</li>
