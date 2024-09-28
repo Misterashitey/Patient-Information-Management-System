@@ -17,7 +17,7 @@
                         <!-- header -->
                         <div class="header">
                             <div class="logo-container">
-                                <img src="{% static 'assets/images/logo.svg' %}" alt="">
+                        
                             </div>
                             <h5>Login</h5>
                             <span>Select Department</span>
@@ -43,12 +43,25 @@
 
                             
                             
-                            <!-- password -->
-                            
+                            <!-- password -->                            
                             <div class="input-group">
                                 {{ form.password.errors }}
                                 {% render_field form.password id='password' type='password' class='form-control' placeholder='password' %}
                                 <span class="input-group-addon"><i class="zmdi zmdi-lock"></i></span>
+                            </div>
+                            
+                            <!-- log in button --> 
+                            <div class="footer text-center">
+                                <button
+                                    type="submit"
+                                    name="submit"
+                                    value="Submit"
+                                    class="btn btn-primary btn-round btn-block  waves-effect waves-light"
+                                    id="submit">
+                                    Login
+                                </button>
+                              
+                               
                             </div>
                             
                         </div>

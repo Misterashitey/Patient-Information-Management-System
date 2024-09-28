@@ -6,7 +6,10 @@ from django.shortcuts import render, redirect
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.debug import sensitive_post_parameters
+
+from Receptionists.models import Receptionists
 from Doctors.models import Doctors
+from Opd.models import Opd
 
 # IMPORTING MODELS
 
@@ -59,10 +62,10 @@ def login_view(request):
 
 
                    #  FOR RECORDS
-                    if staff_department == "Records":
-                        rec = Receptionists.objects.filter(records_user__user_ID__icontains=user_ID)
+                    if staff_department == "Receptionists":
+                        rec = Receptionists.objects.filter(receptionists_user__user_ID__icontains=user_ID)
                         if rec:
-                            return redirect(next_url or "records:record_dashboard")
+                            return redirect(next_url or "receptionists:receptionists_dashboard")
                         else:
                             messages.error(request, "please select appropriate department")
                             return redirect('core:display_login_page')

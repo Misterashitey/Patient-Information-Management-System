@@ -1,0 +1,115 @@
+{% extends 'base/receptionists_base.html' %}
+
+{% load static %}
+ {% block page_title %}
+        <!-- Page Title -->
+        <div class="container mt-0">
+          <div class="row breadcrumb-bar">
+            <div class="col-md-6">
+              <h3 class="block-title">Add Patient</h3>
+            </div>
+          </div>
+        </div>
+       <!--end page title-->
+      {% endblock %}
+
+{% load widget_tweaks %}
+{% block content %}
+
+        <!-- /Breadcrumb -->
+        <!-- Main Content -->
+        <div class="container">
+          <div class="row">
+            <!-- Widget Item -->
+            <div class="col-md-12">
+              <div class="widget-area-2 proclinic-box-shadow">
+                <h3 class="widget-title">Add Patient</h3>
+
+                  <!-- form begins -->
+                <form method="post" >
+                    {% csrf_token %}
+                  <div class="form-row">
+                      
+                      
+                      
+                      <!-- name -->
+                    <div class="form-group col-md-6">
+                      <label style="color: black;" class="form-label" for="name" >Name</label>
+                        {% render_field form.name type="text"  class="form-control" placeholder="Patient name" id="patient-name"  %}
+                    </div>
+
+                      
+           
+                    
+                    
+                      
+                      <!-- date of birth-->
+                    <div class="form-group col-md-6">
+                      <label style="color: black;"  for="dob">Date Of Birth</label>                      
+                      {% render_field form.gate_of_birth type="date" placeholder="Date of Birth" class="form-control" id="dob" %}
+                        
+                    </div>
+
+                      <!-- age -->
+                    <div class="form-group col-md-6">
+                      <label style="color: black;" for="age">Age</label>
+                        {% render_field form.age type="text" placeholder="Age" class="form-control" id="age" %}
+                    </div>
+
+                      <!-- phone -->
+                    <div class="form-group col-md-6">
+                      <label style="color: black;" for="phone">Phone</label>
+                        {% render_field form.phone type="text" placeholder="Phone" class="form-control" id="phone" %}
+                    </div>
+
+                      <!-- Email -->
+                    <div style="color: black;" class="form-group col-md-6">
+                      <label for="email">Email</label>
+                        {% render_field form.email type="email" placeholder="email" class="form-control" id="email" %}
+                    </div>
+
+                      <!-- Gender -->
+                    <div class="form-group col-md-6">
+                      <label style="color: black;" for="gender">Gender</label>
+                        {% render_field form.gender class="form-control" id="gender"  %}
+                    </div>
+
+                      <!-- Address -->
+                    <div  class="form-group col-md-12">
+                      <label style="color: black;"for="exampleFormControlTextarea1">Address</label>
+                        {% render_field form.address placeholder="Address"  class="form-control" id="exampleFormControlTextarea1" rows="3" %}
+                    </div>
+
+                      <!-- file -->
+                    <div class="form-group col-md-12">
+                      <label style="color: black;" for="file">File</label>
+                        {% render_field form.file type="file" class="form-control" id="file" %}
+                      </div>
+
+                      <!-- confirm -->
+                    <div class="form-check col-md-12 mb-2">
+                      <div class="text-left">
+                        <div class="custom-control custom-checkbox">
+                            {% render_field form.confirm class="custom-control-input" type="checkbox" id="ex-check-2"  %}
+                          <label style="color: black;" class="custom-control-label" for="ex-check-2" >Please Confirm</label>
+                        </div>
+                      </div>
+                    </div>
+
+                      <!-- Button -->
+                    <div class=" form-group col-md-12 mb-3 d-md-flex justify-content-md-center">
+                      <button type="submit" class="btn btn-primary btn-lg">Confirm Add</button>
+                  </div>
+
+                  </div>
+                </form>
+
+{#                <!-- /Alerts-->#}
+              </div>
+            </div>
+            <!-- /Widget Item -->
+          </div>
+        </div>
+        <!-- /Main Content -->
+
+{% endblock %}

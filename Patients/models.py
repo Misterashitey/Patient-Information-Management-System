@@ -40,10 +40,10 @@ class Patients(models.Model):
         return reverse('opd:track_appointment', args=[self.pk, 'appt_type'])
 
     def generate_card(self):
-        return reverse('records:generate_card', args=[self.pk])
+        return reverse('receptionists:generate_card', args=[self.pk])
 
     def patient_detail(self):
-        return reverse('records:patient_detail_view', args=[self.pk])
+        return reverse('receptionists:patient_detail_view', args=[self.pk])
 
     def display_form(self):
         return reverse('opd:display_form', args=[self.pk, 'appt_type'])

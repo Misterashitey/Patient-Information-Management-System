@@ -1,0 +1,160 @@
+{% extends 'base/receptionists_base.html'  %}
+
+{% block page_title %}
+        <!-- Page Title -->
+        <div class="container mt-0">
+          <div class="row breadcrumb-bar">
+            <div class="col-md-6">
+              <h3 class="block-title">Patient Details</h3>
+            </div>
+          </div>
+        </div>
+       <!--end page title-->
+      {% endblock %}
+
+{% block content %}
+    
+    {% if messages %}
+    {% for message in messages %}
+
+
+<div style="width: 45%;" class="alert alert-success alert-dismissible fade show" role="alert">
+  <strong>{{ message }} </strong>
+  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    <span aria-hidden="true">×</span>
+  </button>
+</div>
+
+    {% endfor %}
+  {% endif %}
+
+
+		<!-- Page Content -->
+		<div id="content">
+			<!-- Main Content -->
+			<div class="container">
+
+				<div class="row">
+					<!-- Widget Item -->
+					<div class="col-md-6">
+						<div class="widget-area-2 proclinic-box-shadow">
+							<h3 class="widget-title">Patient Details</h3>
+							<div class="table-responsive">
+								<table class="table table-bordered">
+                                    
+                                     <!-- Modal -->
+                                        <div class="modal fade" id="exampleModalCenter{{ patient.patient_id }}" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle{{ patient.patient_id }}" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-centered" role="document">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h5 class="modal-title" id="exampleModalLongTitle{{ patient.patient_id }}">Book Appointment</h5>
+                                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                            <span aria-hidden="true">&times;</span>
+                                                        </button>
+                                                    </div>
+                                                    
+                                                    <div class="modal-body">
+                                                        Please choose one.
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        
+                                                        
+                                                    <button type="button"
+                                                        onclick="location.href='{% url 'receptionists:display_form' patient_detail.patient_id 'dis_to_opd' %}'" 
+                                                        class="btn btn-secondary" 
+                                                        data-dismiss="modal">
+                                                        Book to OPD
+                                                    </button>
+                                                    
+                                                                                                            
+                                                    <button type="button"
+                                                        onclick="location.href='{% url 'receptionists:display_form'  patient_detail.patient_id 'dis_to_doc' %}' "
+                                                        class="btn btn-secondary" 
+                                                        data-dismiss="modal">
+                                                        Book to Doc
+                                                    </button>
+
+                                                        
+                                                
+                                                    </div>
+                                                    
+                                                    
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- modal ends -->
+									<tbody>
+                                    
+                                        <tr>											
+											<td><strong>Patient ID</strong></td>
+											<td>{{ patient_detail.patient_id }}</td>
+										</tr>
+                                    
+                                    
+										<tr>											
+											<td><strong>Name</strong></td>
+											<td>{{ patient_detail.name | title }}</td>
+										</tr>
+										<tr>
+											<td><strong>Date Of Birth</strong> </td>
+											<td>{{ patient_detail.gate_of_birth }}</td>
+										</tr>
+										<tr>
+											<td><strong>Gender</strong></td>
+											<td>{{ patient_detail.gender | title }}</td>
+										</tr>
+										<tr>
+											<td><strong>Address</strong></td>
+											<td>{{ patient_detail.address | title }}</td>
+										</tr>
+										<tr>
+											<td><strong>Phone </strong></td>
+											<td>{{ patient_detail.phone  }}</td>
+										</tr>
+										<tr>
+											<td><strong>Email</strong></td>
+											<td>{{ patient_detail.email }}</td>
+                                        </tr>									
+									</tbody>
+								</table>
+							</div>
+							
+								<!--Export links-->
+								<nav aria-label="Page navigation example">
+									<ul class="pagination justify-content-center export-pagination">
+		
+
+										<li class="page-item" >
+                                            <a href="{{ patient_detail.generate_card }}" target="blank"><button type="button"  class="btn btn-success mb-3"><span class="ti-pencil-alt"></span> Generate card </button> </a>
+										</li>
+                                        
+                                        <li class="page-item" >
+											<a href="{% url 'receptionists:edit_patient' pk=patient_detail.patient_id %}"> <button type="button"  class="btn btn-success mb-3"><span class="ti-pencil-alt"></span> Edit info </button> </a>
+										</li>
+                                        
+                                                    {# new #}
+                                        <li class="page-item"  data-toggle="modal" data-target="#exampleModalCenter">
+                                            <button type="button"  class="btn btn-success mb-3"><span class="ti-pencil-alt"></span> BooK Appointment</button>
+                                               
+                                        </li>
+                        
+                                        
+                                        
+										
+									</ul>
+								</nav>
+								<!-- /Export links-->
+                            
+                            
+						</div>
+					</div>
+                    <!-- /Widget Item -->
+<!--  -->
+				</div>
+			</div>
+			<!-- /Main Content -->
+        </div>
+        
+        {% endblock %}
+			

@@ -1,0 +1,94 @@
+{% extends 'base/receptionists_base.html' %}
+{% block content %}
+    {% load widget_tweaks %}
+
+    <!-- MESSAGES -->
+    {% if messages %}
+    {% for message in messages %}
+
+
+<div style="width: 45%;" class="alert alert-success alert-dismissible fade show" role="alert">
+  <strong>{{ message }} </strong>
+  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    <span aria-hidden="true">×</span>
+  </button>
+</div>
+
+    {% endfor %}
+  {% endif %}
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="widget-area-2 proclinic-box-shadow min-h200">
+      <br>
+        <h3 class="widget-title"> Search Patient </h3>
+
+            <!-- form begins-->
+        <form action="{% url 'receptionists:receptionists_dashboard' %}" id="mainform" method="GET">
+
+            <!--search -->
+          <div class="input-group mb-3 col-lg-10" style="padding-left: 1rem">
+            <label class="input-group-text expandSearch shadow" for="cursor"><i class="bi icon bi-search"></i></label>
+            {% render_field form.search class='form-control' id='cursor' placeholder='Search' %}
+          </div>
+
+            <!-- search in-->
+          <div class="input-group mb-3 col-lg-10" style="padding-left: 1rem">
+            <label class="input-group-text shadow" for="searchIN">Search In</label>
+            {% render_field form.name_or_id id='searchIN' class='form-control' %}
+          </div>
+
+          <button type="submit" name="submit" value="submit" class="btn btn-dark">Search</button>
+        </form>
+
+        <p>You searched for: <em>{{ search_text }}</em></p>
+        <hr>
+
+        {% if patients %}
+          <h3 class="widget-title">Patients List</h3>
+          <div class="table-responsive mb-3">
+            <table id="tableId" class="table table-bordered table-striped">
+              <thead>
+                <tr>
+                  <th></th>  <th>Patient ID</th>
+                  <th>Patient Name</th>
+                  <th>Age</th>
+                  <th>Phone</th>
+
+                  <!-- <th>Appointment Status</th> -->
+                </tr>
+              </thead>
+              <tbody>
+                {% for patient in patients %}
+                  <tr>
+                    <td>
+                      <input type="checkbox" name="patient_ids" value="{{ patient.id }}">
+                    </td>
+                    <td>{{ patient.patient_id }}</td>
+                    <td style="color: blue;"> <a href="{{ patient.patient_detail }}"> {{ patient.name | title }} </td>
+                    <td>{{ patient.age }}</td>
+                    <td>{{ patient.phone }}</td>
+
+
+
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          <nav aria-label="Page navigation example">
+            <ul class="pagination justify-content-center export-pagination">
+              </ul>
+          </nav>
+
+        {% else %}
+          <p>No patients found.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
