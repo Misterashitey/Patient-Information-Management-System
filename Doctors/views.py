@@ -101,6 +101,7 @@ def fetch_single_note_detail(request, note_type, token_number):
             )
                 # Create a new Drugs_To_Pharmacy instance
                 Drugs_To_Pharmacy.objects.create(
+                    patient_name = form.cleaned_data['patient_name'],
                     diagnose=form.cleaned_data["diagnose"],
                     observation=form.cleaned_data["observation"],
                     token_number=token_number,  # token_number comes from the context or form

@@ -1,11 +1,11 @@
-
-from django.shortcuts import render
 from django.core.exceptions import PermissionDenied
 from Receptionists.forms import search_patient_form
 from django.contrib.auth.decorators import login_required
 from django.db.models import QuerySet
 from Patients.models import Patients
-
+from Doctors.models import Drugs_To_Pharmacy
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib import messages
 @login_required
 def pharmacists_dashboard(request):
     search_text = request.GET.get("search", "")
@@ -66,3 +66,17 @@ def pharmacists_dashboard(request):
     )
 
 
+def fetch_appointments(request, appt_type):
+    if appt_type == "fet_fro_doc":
+        all_appointments = Drugs_To_Pharmacy.objects.filter(pharmacy_user__pharmacist_user=request.user, status=False)
+        context = {'all_appointments': all_appointments}
+        return render(request, 'pharmacists/appts_fro_doc.html', context)
+
+
+def click_to_complete(request, token_number,  appt_type, ):
+    if appt_type == 'fet_fro_doc':
+        appt_to_complete = get_object_or_404(Drugs_To_Pharmacy, token_number=token_number)
+        appt_to_complete.status = True
+        appt_to_complete.save()
+        messages.success(request, 'Successfully completed the Appointment')
+        return redirect('pharmacists:fetch_appointments', appt_type= appt_type)

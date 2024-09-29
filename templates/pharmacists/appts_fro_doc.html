@@ -1,0 +1,84 @@
+
+{% extends 'base/base_pharmacists.html' %}
+			<!-- Main Content -->
+			<div class="container">
+            
+{% block content %}
+    
+  
+
+    <!-- MESSAGES -->
+    {% if messages %}
+    {% for message in messages %}
+
+<div style="width: 45%;" class="alert alert-success alert-dismissible fade show" role="alert">
+  <strong>{{ message }} </strong>
+  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    <span aria-hidden="true">×</span>
+  </button>
+</div>
+        
+    {% endfor %}
+  {% endif %}
+
+
+
+				<div class="row">
+					<!-- Widget Item -->
+					<div class="col-md-12">
+						<div class="widget-area-2 proclinic-box-shadow">
+							<h3 class="widget-title">NOTIFICATIONS from Doctors' unit</h3>
+							<div class="table-responsive mb-3">
+                            {% if all_appointments %}
+                            	
+                             
+								<table id="tableId" class="table table-bordered table-striped">
+									<thead>
+										<tr>
+											
+											<th>Patient Name</th>
+											<th>diagnose</th>
+											<th>Observation</th>
+											<th>Drug</th>
+											<th>Complete</th>
+											
+										</tr>
+									</thead>
+									<tbody>
+                                    {% for appointment in all_appointments %}
+										<tr>
+                                            
+                                     
+                                          
+											<td > {{ appointment.patient_name}}</td>
+											<td>{{ appointment.diagnose}}</td>
+											<td>{{ appointment.observation }}</td>
+											<td>{{ appointment.drug }}</td>
+                                            
+											<td>
+                                                
+                                                <a href="{% url 'pharmacists:click_to_complete' appointment.token_number 'fet_fro_doc' %}">
+                                                    <span class="badge badge-warning"> click to complete</span>
+                                                </a>
+
+                                            </td>
+									
+										</tr>
+                                    {% endfor %}
+										
+									</tbody>
+                                </table>
+                                {% else %}
+                                <h2>NO notification</h2>
+                            {% endif %}
+                            
+                                
+								
+							</div>
+						</div>
+					</div>
+					<!-- /Widget Item -->
+				</div>
+			</div>
+			<!-- /Main Content -->
+			{% endblock %}

@@ -27,6 +27,7 @@ class Doctors(models.Model):
         return self.doctor_user.is_active
 
 class Drugs_To_Pharmacy(models.Model):
+    patient_name = models.CharField(max_length=222, default='')
     diagnose = models.CharField(max_length=222, default='')
     observation = models.CharField(max_length=222, default='')
     token_number = models.CharField(max_length=222, default='')
