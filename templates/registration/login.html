@@ -2,13 +2,28 @@
 {% block content %}
     {% load static %}
     {% load widget_tweaks %}
-
+    
+        
     <div class="page-header">
         <div class="page-header-image" style="background-image:url('{% static 'assets/images/login.jpg' %}')"></div>
         <div class="container">
             <div class="col-md-12 content-center">
                 <div class="card-plain">
                     
+                    
+                    {% if messages %}
+    {% for message in messages %}
+
+<div style="width: 45%;" class="alert alert-success alert-dismissible fade show" role="alert">
+  <strong>{{ message }} </strong>
+  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    <span aria-hidden="true">×</span>
+  </button>
+</div>
+        
+    {% endfor %}
+  {% endif %}
+ 
                     <h3>Patient Information  Management  System  (PIMS).</h3>
 
                     <!-- form begins -->

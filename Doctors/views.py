@@ -7,8 +7,8 @@ from Receptionists.forms import search_patient_form
 from Opd.models import Appointments_To_Doctor
 from django.db.models import QuerySet
 from Patients.forms import Diagnoses_observations_medication_form
-from Receptionists.models import Appointments_To_Doc, Appointments_To_Opd
-
+from Receptionists.models import Appointments_To_Doc
+from Doctors.models import Drugs_To_Pharmacy
 
 # Create your views here.
 
@@ -99,6 +99,16 @@ def fetch_single_note_detail(request, note_type, token_number):
                     status = True
 
             )
+                # Create a new Drugs_To_Pharmacy instance
+                Drugs_To_Pharmacy.objects.create(
+                    diagnose=form.cleaned_data["diagnose"],
+                    observation=form.cleaned_data["observation"],
+                    token_number=token_number,  # token_number comes from the context or form
+                    drug=form.cleaned_data['drug'],
+                    status=False,  # Assuming status should be set to True, adjust if needed
+                    pharmacy_user=form.cleaned_data["pharmacy_user"],  # Ensure this is passed in the form
+                )
+
 
                 appt = get_object_or_404(Appointments_To_Doctor, token_number=token_number)
                 appt.status = True

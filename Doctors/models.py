@@ -1,6 +1,7 @@
 from django.db import models
 from Departments.models import Departments
 from django.conf import settings
+from Pharmacists.models import Pharmacists
 
 class Doctors(models.Model):
     doctor_user = models.ForeignKey(
@@ -24,3 +25,12 @@ class Doctors(models.Model):
 
     def display_is_active(self):
         return self.doctor_user.is_active
+
+class Drugs_To_Pharmacy(models.Model):
+    diagnose = models.CharField(max_length=222, default='')
+    observation = models.CharField(max_length=222, default='')
+    token_number = models.CharField(max_length=222, default='')
+    drug = models.CharField(max_length=222, default='')
+    status = models.BooleanField(default=False)
+    pharmacy_user = models.ForeignKey(Pharmacists, on_delete=models.CASCADE, blank=True, null=True)
+

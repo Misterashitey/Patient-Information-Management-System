@@ -3,6 +3,7 @@ from django.db import models
 from django.urls import reverse
 from  Doctors.models import Doctors
 import datetime
+from Pharmacists.models import Pharmacists
 
 GENDER_CHOICES = [
     ("Male", "Male"),
@@ -84,5 +85,9 @@ class Medical_Record(models.Model):
 
     # Default satus
     status = models.BooleanField(default=False)
+
+    pharmacy_user = models.ForeignKey(Pharmacists, on_delete=models.CASCADE, blank=True, null=True)
+
+
 
 

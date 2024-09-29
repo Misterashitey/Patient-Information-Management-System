@@ -10,4 +10,4 @@ class Add_patient_form(forms.ModelForm):
 class Diagnoses_observations_medication_form(forms.ModelForm):
     class Meta:
         model = Medical_Record
-        fields = ['diagnose', 'observation','drug', 'token_number']
+        fields = ['diagnose', 'observation','drug', 'token_number', 'pharmacy_user']

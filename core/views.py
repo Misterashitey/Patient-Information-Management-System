@@ -6,7 +6,7 @@ from django.shortcuts import render, redirect
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.debug import sensitive_post_parameters
-
+from Pharmacists.models import Pharmacists
 from Receptionists.models import Receptionists
 from Doctors.models import Doctors
 from Opd.models import Opd
@@ -56,6 +56,16 @@ def login_view(request):
                         else:
                             messages.error(request, "please select appropriate department")
                             return redirect('core:display_login_page')
+
+                    # for Pharmacists
+                    if staff_department == "Pharmacists":
+                        pharma = Pharmacists.objects.filter(pharmacist_user__user_ID__icontains=user_ID)
+                        if pharma:
+                            return redirect(next_url or "pharmacists:pharmacists_dashboard")
+                        else:
+                            messages.error(request, "please select appropriate department")
+                            return redirect('core:display_login_page')
+
 
 
 

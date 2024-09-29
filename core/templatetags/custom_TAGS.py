@@ -2,8 +2,10 @@
 from django import template
 from Receptionists.models import Appointments_To_Opd, Appointments_To_Doc
 from Opd.models import Appointments_To_Doctor
-
+from Patients.models import Medical_Record
+from Doctors.models import Drugs_To_Pharmacy
 register = template.Library()
+
 
 ######### all appts to opd ################
 
@@ -46,7 +48,13 @@ def all_appts_doc(context):
     num_appts_records = appts_from_records.count()
     return num_appts_records + num_appts_opd
 
-
+################################ All notifications to pharmacy ##############
+@register.simple_tag(takes_context=True)
+def all_not_pham(context):
+    request = context['request']
+    notes_to_pham = Drugs_To_Pharmacy.objects.filter(pharmacy_user__pharmacist_user=request.user, status=False)
+    num_not_to_pham = notes_to_pham.count()
+    return num_not_to_pham
 
 
 # THE NAME THAT APPEARS WHEN YOU LOG IN

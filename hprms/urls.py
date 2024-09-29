@@ -21,9 +21,11 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path("", include("core.urls", namespace='core')),
 
-    path("doctors", include("Doctors.urls", namespace='doctors')),
+    path("doctors/", include("Doctors.urls", namespace='doctors')),
 
-    path("receptionists", include("Receptionists.urls", namespace='receptionists')),
+    path("receptionists/", include("Receptionists.urls", namespace='receptionists')),
 
-    path("opd", include("Opd.urls", namespace='opd')),
+    path("opd/", include("Opd.urls", namespace='opd')),
+
+    path("pharmacists/", include("Pharmacists.urls", namespace='pharmacists')),
 ]
