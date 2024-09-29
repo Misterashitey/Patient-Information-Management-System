@@ -39,7 +39,7 @@
 
                         <button type="submit" name="submit" value="submit" class="btn btn-dark">Search</button>
                     </form>
-                    <p>You have ({% appts_from_records_to_opd %}) notification(s)</p>
+                    <a href="{% url 'opd:fetch_appointments' 'fet_fro_rec' %}">{% appts_from_records_to_opd %} Notification(s)</a>
                 
 
                     <p>You searched for: <em>{{ search_text }}</em></p>

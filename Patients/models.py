@@ -23,10 +23,10 @@ class Patients(models.Model):
     status = models.CharField(max_length=222, default="available")
     email = models.EmailField(unique=False, blank=True, null=True)
     address = models.TextField(max_length=222, blank=True, null=True)
-    file = models.FileField(null=True, blank=True, upload_to="patient_files/")
+
     gate_of_birth = models.DateField(verbose_name="patient's date of birth")
     gender = models.CharField(max_length=222, choices=GENDER_CHOICES, blank=False)
-    confirm = models.BooleanField(default=False)
+
 
     class Meta:
         verbose_name = "Patient"
