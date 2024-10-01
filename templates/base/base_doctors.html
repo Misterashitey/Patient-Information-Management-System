@@ -137,8 +137,8 @@
 											
 										</div>
 										
-                                        <a style=" cursor: pointer;" class="dropdown-item" data-toggle="modal" data-target="#exampleModalCenter">
-                                        <span class="ti-help-alt"></span>{% all_appts_doc %} Notification(s) 
+                                        <a href="{% url 'doctors:receive_info' %}" style=" cursor: pointer;" class="dropdown-item">
+                                        <span class="ti-help-alt"></span>{% info_to_doctor %} Notification(s) 
                                         </a>
                                         
 										

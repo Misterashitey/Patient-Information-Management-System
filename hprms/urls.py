@@ -16,8 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
+    path('admin/logout/', auth_views.LogoutView.as_view(next_page='/admin/login/'), name='admin-logout'),
+
     path('admin/', admin.site.urls),
     path("", include("core.urls", namespace='core')),
 

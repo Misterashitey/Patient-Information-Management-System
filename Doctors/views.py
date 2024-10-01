@@ -2,13 +2,16 @@ from django.contrib import messages
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from django.views.decorators.http import require_POST
+
 from Patients.models import Patients, Medical_Record
 from Receptionists.forms import search_patient_form
-from Opd.models import Appointments_To_Doctor
+from Opd.models import Appointments_To_Doctor, Send_info_and_vitals_to_doc
 from django.db.models import QuerySet
 from Patients.forms import Diagnoses_observations_medication_form
 from Receptionists.models import Appointments_To_Doc
 from Doctors.models import Drugs_To_Pharmacy
+from Doctors.forms import Drugs_To_Pharmacy_Form
 
 # Create your views here.
 
@@ -68,8 +71,9 @@ def doctors_dashboard(request):
         raise PermissionDenied("Invalid search criteria")
 
     # Handle case where the form is not valid or no search query is provided
+    all_info_from_opd = Send_info_and_vitals_to_doc.objects.filter(status=False)
     return render(
-        request, "doctors/doctor_dashboard.html", {"form": form, "search_text": search_text}
+        request, "doctors/doctor_dashboard.html", {"form": form, "search_text": search_text, 'all_info_from_opd':all_info_from_opd}
     )
 
 
@@ -143,3 +147,36 @@ def click_to_complete(request, token_number,  appt_type, ):
         appt_to_complete.save()
         messages.success(request, 'Successfully completed the Appointment')
         return redirect('doctors:fetch_appointments', appt_type= appt_type)
+
+
+def receive_info(request):
+    all_info_from_opd = Send_info_and_vitals_to_doc.objects.filter(status=False)
+    context = {"all_info_from_opd": all_info_from_opd}
+    return render(request, 'doctors/receive_info_fro_opd.html', context)
+
+from Doctors.forms import Drugs_To_Pharmacy_Form
+
+def display_form_to_send_to_pharmacy(request, token_number, pk):
+    form = Drugs_To_Pharmacy_Form()
+    patient_vitals_object = Send_info_and_vitals_to_doc.objects.get(token_number=token_number)
+
+    patient = get_object_or_404(Patients, pk=pk)
+    token = token_number
+    context = {'form':form, 'patient_vitals_object':patient_vitals_object, 'token': token, 'patient': patient,}
+    return render(request, 'opd/send_info_parmacy.html', context)
+
+
+@require_POST
+def send_info(request):
+    form = Drugs_To_Pharmacy_Form(request.POST)
+    if form.is_valid():
+        token_number = form.cleaned_data.get('token_number')
+        form.save()
+
+        item = get_object_or_404(Send_info_and_vitals_to_doc, token_number=token_number)
+        item.status = True
+        item.save()
+
+        messages.success(request, f"Success!  Patients' info sent.")
+
+        return redirect("doctors:doctors_dashboard")

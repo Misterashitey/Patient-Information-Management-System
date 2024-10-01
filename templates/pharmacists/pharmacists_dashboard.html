@@ -46,9 +46,10 @@
                                         </a>
                 
                  
-
-                    <p>You searched for: <em>{{ search_text }}</em></p>
-                    <hr>
+                        {% if search_text %}
+                            <p>You searched for: <em>{{ search_text }}</em></p>
+                            <hr>
+                        {% endif %}
 
                     {% if patients %}
                         <h3 class="widget-title">Patients List</h3>

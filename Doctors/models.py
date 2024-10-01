@@ -33,5 +33,5 @@ class Drugs_To_Pharmacy(models.Model):
     token_number = models.CharField(max_length=222, default='')
     drug = models.CharField(max_length=222, default='')
     status = models.BooleanField(default=False)
-    pharmacy_user = models.ForeignKey(Pharmacists, on_delete=models.CASCADE, blank=True, null=True)
+
 

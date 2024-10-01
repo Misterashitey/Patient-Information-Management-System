@@ -4,10 +4,13 @@ from Receptionists.models import Appointments_To_Opd, Appointments_To_Doc, Send_
 from Opd.models import Appointments_To_Doctor
 from Patients.models import Medical_Record
 from Doctors.models import Drugs_To_Pharmacy
+from Opd.models import Send_info_and_vitals_to_doc
+
+
+
 register = template.Library()
 
 
-######### all appts to opd ################
 
 ## NOTIFICATIONS (from records)
 @register.simple_tag(takes_context=True)
@@ -17,10 +20,19 @@ def appts_from_records_to_opd(context):
     num_appt_records_to_opd = all_appts.count()
     return num_appt_records_to_opd
 
+# SEND INFO FROM RECEP TO OPD
 @register.simple_tag()
 def info_to_opd():
     all_info_to_opd = Send_Info_To_Opd.objects.filter( status=False)
     return all_info_to_opd.count()
+
+# SEND INFO FROM OPD TO DOC
+@register.simple_tag()
+def info_to_doctor():
+    all_info_to_doc = Send_info_and_vitals_to_doc.objects.filter( status=False)
+    return all_info_to_doc.count()
+
+
 
 
 

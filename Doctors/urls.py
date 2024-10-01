@@ -5,6 +5,11 @@ from . import views
 app_name = 'doctors'
 
 urlpatterns = [
+    path("send_info/", views.send_info, name='send_info'),
+    path('display_form_to_send_to_pharmacy/<uuid:token_number>/<int:pk>/', views.display_form_to_send_to_pharmacy,
+         name='display_form_to_send_to_pharmacy'),
+
+    path("receive_info", views.receive_info, name='receive_info'),
     path('dashboard', views.doctors_dashboard, name='doctors_dashboard'),
 
 #

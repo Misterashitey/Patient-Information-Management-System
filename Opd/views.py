@@ -218,8 +218,7 @@ def send_info(request):
         item.save()
 
         messages.success(request, f"Success!  Patients' info sent.")
-        form = search_patient_form()
-        context = {"form": form}
+
         return redirect("opd:opd_dashboard")
 
 

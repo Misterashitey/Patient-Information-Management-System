@@ -8,4 +8,4 @@ class DoctorsAdmin(admin.ModelAdmin):
 
 @admin.register(Drugs_To_Pharmacy)
 class Drugs_To_PharmacyAdmin(admin.ModelAdmin):
-    list_display = ['diagnose', 'drug', 'pharmacy_user','status']
+    list_display = ['diagnose', 'drug', 'status']
