@@ -3,7 +3,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.views.decorators.http import require_POST
-
+from Doctors.forms import Drugs_To_Pharmacy_Form
 from Patients.models import Patients, Medical_Record
 from Receptionists.forms import search_patient_form
 from Opd.models import Appointments_To_Doctor, Send_info_and_vitals_to_doc
@@ -11,7 +11,7 @@ from django.db.models import QuerySet
 from Patients.forms import Diagnoses_observations_medication_form
 from Receptionists.models import Appointments_To_Doc
 from Doctors.models import Drugs_To_Pharmacy
-from Doctors.forms import Drugs_To_Pharmacy_Form
+
 
 # Create your views here.
 
@@ -71,6 +71,7 @@ def doctors_dashboard(request):
         raise PermissionDenied("Invalid search criteria")
 
     # Handle case where the form is not valid or no search query is provided
+
     all_info_from_opd = Send_info_and_vitals_to_doc.objects.filter(status=False)
     return render(
         request, "doctors/doctor_dashboard.html", {"form": form, "search_text": search_text, 'all_info_from_opd':all_info_from_opd}
@@ -154,7 +155,7 @@ def receive_info(request):
     context = {"all_info_from_opd": all_info_from_opd}
     return render(request, 'doctors/receive_info_fro_opd.html', context)
 
-from Doctors.forms import Drugs_To_Pharmacy_Form
+
 
 def display_form_to_send_to_pharmacy(request, token_number, pk):
     form = Drugs_To_Pharmacy_Form()

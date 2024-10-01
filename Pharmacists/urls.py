@@ -4,6 +4,7 @@ from. import views
 app_name = 'pharmacists'
 
 urlpatterns = [
+    path("receive_info", views.receive_info, name='receive_info'),
     path('dashboard', views.pharmacists_dashboard, name='pharmacists_dashboard'),
 
     path('fetch_appointments/<str:appt_type>/', views.fetch_appointments, name='fetch_appointments'),

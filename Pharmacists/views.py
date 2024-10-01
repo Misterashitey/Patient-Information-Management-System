@@ -60,9 +60,9 @@ def pharmacists_dashboard(request):
                 )
         raise PermissionDenied("Invalid search criteria")
 
-
+    all_info_from_doc = Drugs_To_Pharmacy.objects.filter(status=False)
     return render(
-        request, "pharmacists/pharmacists_dashboard.html", {"form": form, "search_text": search_text}
+        request, "pharmacists/pharmacists_dashboard.html", {"all_info_from_doc":all_info_from_doc, "form": form, "search_text": search_text}
     )
 
 
@@ -79,4 +79,10 @@ def click_to_complete(request, token_number,  appt_type, ):
         appt_to_complete.status = True
         appt_to_complete.save()
         messages.success(request, 'Successfully completed the Appointment')
-        return redirect('pharmacists:fetch_appointments', appt_type= appt_type)
+        return redirect('pharmacists:pharmacists_dashboard')
+
+
+def receive_info(request):
+    all_info_from_doc = Drugs_To_Pharmacy.objects.filter(status=False)
+    context = {"all_info_from_doc": all_info_from_doc}
+    return render(request, 'pharmacists/receive_info_fro_doc.html', context)

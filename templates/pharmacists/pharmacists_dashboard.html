@@ -20,10 +20,10 @@
                 <div class="widget-area-2 proclinic-box-shadow min-h200">
                     <h3 class="widget-title">Search Patient</h3>
                     
-                    <!-- form begins-->
+                    <!-- Form begins -->
                     <form action="{% url 'pharmacists:pharmacists_dashboard' %}" id="mainform" method="GET">
                         
-                        <!--search -->
+                        <!-- Search -->
                         <div class="input-group mb-3 col-lg-10" style="padding-left: 1rem">
                             <label class="input-group-text expandSearch shadow" for="cursor">
                                 <i class="bi icon bi-search"></i>
@@ -31,7 +31,7 @@
                             {% render_field form.search class='form-control' id='cursor' placeholder='Search' %}
                         </div>
                         
-                        <!-- search in-->
+                        <!-- Search in -->
                         <div class="input-group mb-3 col-lg-10" style="padding-left: 1rem">
                             <label class="input-group-text shadow" for="searchIN">Search In</label>
                             {% render_field form.name_or_id id='searchIN' class='form-control' %}
@@ -39,17 +39,15 @@
 
                         <button type="submit" name="submit" value="submit" class="btn btn-dark">Search</button>
                     </form>
-                
-                
-                <a href="{% url 'pharmacists:fetch_appointments' 'fet_fro_doc' %}" style=" cursor: pointer;" class="dropdown-item" >
-                                        <span class="ti-help-alt"></span>{% all_not_pham %} Notification(s) 
-                                        </a>
-                
-                 
-                        {% if search_text %}
-                            <p>You searched for: <em>{{ search_text }}</em></p>
-                            <hr>
-                        {% endif %}
+
+                    <a href="{% url 'pharmacists:receive_info' %}" style="cursor: pointer;" class="dropdown-item">
+                        <span class="ti-help-alt"></span> {{ all_not_pham }} Notification(s)
+                    </a>
+
+                    {% if search_text %}
+                        <p>You searched for: <em>{{ search_text }}</em></p>
+                        <hr>
+                    {% endif %}
 
                     {% if patients %}
                         <h3 class="widget-title">Patients List</h3>
@@ -57,34 +55,72 @@
                             <table id="tableId" class="table table-bordered table-striped">
                                 <thead>
                                     <tr>
-                                      
                                         <th>Patient ID</th>
                                         <th>Patient Name</th>
-                                        <th>Age</th>
                                         <th>Phone</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {% for patient in patients %}
-                                        
                                         <tr>
                                             <td>{{ patient.patient_id }}</td>
                                             <td>{{ patient.name | title }}</td>
-                                            <td>{{ patient.age }}</td>
                                             <td>{{ patient.phone }}</td>
                                         </tr>
                                     {% endfor %}
                                 </tbody>
-
                             </table>
                         </div>
-
                         <nav aria-label="Page navigation example">
-                            <ul class="pagination justify-content-center export-pagination">
-                            </ul>
+                            <ul class="pagination justify-content-center export-pagination"></ul>
                         </nav>
                     {% else %}
                         <p>No patients found.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info from OPD Nurse -->
+    <div class="row">
+        <div class="col-md-11 mx-auto">
+            <div class="widget-area-2 proclinic-box-shadow">
+                <h3 class="widget-title">Info from OPD Nurse</h3>
+                <div class="table-responsive mb-3">
+                    {% if all_info_from_doc %}
+                        <table id="tableId" class="table table-bordered table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Patient Name</th>
+                                    <th>Diagnose</th>
+                                    <th>Drug</th>
+                                    <th>status</th>
+                                    
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for appointment in all_info_from_doc %}
+                                    <tr>
+                                        <td>
+                                            <a style="color: blue" href="#">
+                                                {{ appointment.patient_name }}
+                                            </a>
+                                        </td>
+                                        <td>{{ appointment.diagnose }}</td>
+                                        <td>{{ appointment.drug }}
+                                            <td>
+                                                    <a href="{% url 'pharmacists:click_to_complete' appointment.token_number 'fet_fro_doc' %}">
+                                                        <span class="badge badge-warning"> click to complete</span>
+                                                     </a>
+                                
+                                            </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <h2>No notifications</h2>
                     {% endif %}
                 </div>
             </div>
