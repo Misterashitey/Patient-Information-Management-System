@@ -277,7 +277,9 @@ def receptionists_dashboard(request):
                 return render(request,"receptionists/dashboard.html", context)
         raise PermissionDenied("Invalid search criteria")
     # Handle case where the form is not valid or no search query is provided
-    context = {"form": form, "search_text": search_text  }
+
+    total_patients = Patients.objects.all()
+    context = {"form": form, "search_text": search_text, 'total_patients':total_patients }
     return render(request, "receptionists/dashboard.html", context)
 
 ################## APPOINTMENT DETAIL (has the rescheduling and cancel option ) #####################

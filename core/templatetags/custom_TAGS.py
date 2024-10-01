@@ -32,6 +32,12 @@ def info_to_doctor():
     all_info_to_doc = Send_info_and_vitals_to_doc.objects.filter( status=False)
     return all_info_to_doc.count()
 
+# SEND INFO FROM DOC TO PHARMACY
+@register.simple_tag()
+def all_not_pham():
+    notes_to_pham = Drugs_To_Pharmacy.objects.filter( status=False)
+    num_not_to_pham = notes_to_pham.count()
+    return num_not_to_pham
 
 
 
@@ -66,12 +72,6 @@ def all_appts_doc(context):
     return num_appts_records + num_appts_opd
 
 ################################ All notifications to pharmacy ##############
-@register.simple_tag(takes_context=True)
-def all_not_pham(context):
-    request = context['request']
-    notes_to_pham = Drugs_To_Pharmacy.objects.filter(pharmacy_user__pharmacist_user=request.user, status=False)
-    num_not_to_pham = notes_to_pham.count()
-    return num_not_to_pham
 
 
 # THE NAME THAT APPEARS WHEN YOU LOG IN
