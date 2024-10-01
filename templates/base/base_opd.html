@@ -25,7 +25,6 @@
 		<!-- Bootstrap css -->
 		<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
 
-		<!-- Icomoon Font Icons css -->
 		<link rel="stylesheet" href="{% static 'fonts/style.css' %}">
 
 		<!-- Main css -->
@@ -103,7 +102,7 @@
 											
 										</div>
 										
-										<a href="{% url 'opd:fetch_appointments' 'fet_fro_rec' %}">{% appts_from_records_to_opd %} Notification(s)</a>
+										<a href="{% url 'opd:receive_info' %}">{% info_to_opd %} Notification(s)</a>
 										
                                         
                                         <a style="cursor: pointer" onclick="document.getElementById('logout-form').submit();"> <span class="icon-log-out1"></span> Logout </a>

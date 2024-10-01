@@ -1,6 +1,6 @@
 # forms
 from django import forms
-from .models import Appointments_To_Doctor
+from .models import Appointments_To_Doctor, Send_info_and_vitals_to_doc
 
 class Book_appt_TO_DOC_form(forms.ModelForm):
     class Meta:
@@ -11,7 +11,10 @@ class Book_appt_TO_DOC_form(forms.ModelForm):
         }
 
 
-
+class Send_info_and_vitals_to_doc_Form(forms.ModelForm):
+    class Meta:
+        model = Send_info_and_vitals_to_doc
+        fields = ['consulting_room', 'mode_of_payment', 'patient_id' ,'weight','heart_rate','respiratory_rate','blood_pressure','body_temperature','patient_name', 'gender','token_number' ]
 
 from django import forms
 

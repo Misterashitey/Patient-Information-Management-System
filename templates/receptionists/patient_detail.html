@@ -115,7 +115,13 @@
 										<tr>
 											<td><strong>Email</strong></td>
 											<td>{{ patient_detail.email }}</td>
-                                        </tr>									
+                                        </tr>
+                                        
+                                        <tr>
+											<td><strong>Payment Method</strong></td>
+											<td>{{ patient_detail.mode_of_payment }}</td>
+                                        </tr>
+                                    
 									</tbody>
 								</table>
 							</div>
@@ -123,6 +129,10 @@
 								<!--Export links-->
 								<nav aria-label="Page navigation example">
 									<ul class="pagination justify-content-center export-pagination">
+                                        
+                                        <li class="page-item" >
+                                            <a href="{% url 'receptionists:send_info_to_opd' pk=patient_detail.patient_id %}" ><button type="button"  class="btn btn-success mb-3"><span class="ti-pencil-alt"></span> Send Info to OPD</button> </a>
+										</li>
 		
 
 										<li class="page-item" >

@@ -5,11 +5,11 @@ from django.core.exceptions import PermissionDenied
 from Patients.models import Patients, Medical_Record
 
 from django.views.decorators.http import require_POST
-from .forms import Book_appt_TO_DOC_form
+from .forms import Book_appt_TO_DOC_form, Send_info_and_vitals_to_doc_Form
 from django.shortcuts import get_object_or_404, redirect, render
 from django.contrib import messages
 from .models import Appointments_To_Doctor
-from Receptionists.models import Appointments_To_Opd, Appointments_To_Doc
+from Receptionists.models import Appointments_To_Opd, Appointments_To_Doc, Send_Info_To_Opd
 
 import uuid
 
@@ -88,8 +88,35 @@ def display_form(request, patient_id, appt_type):
         context = {'form':form, 'token':token, 'patient':patient}
         return render(request, 'opd/book_appt_doc.html', context)
 
+    elif appt_type == 'sen_inf_doc':
+        form = Send_info_and_vitals_to_doc_Form()
+        patient = get_object_or_404(Patients, pk=patient_id)
+        token = generate_uuid()
+        context = {'form':form, 'token':token, 'patient':patient}
+        return render(request, 'opd/send_info_doc.html', context)
 
-  ################### TRACKING APPOINTMENT HISTORY OF INDIVIDUAL PATIENTS #########################
+
+
+
+
+
+
+
+
+
+
+
+
+#################### display form to send to doctor ##################
+def display_form_to_send_to_doc(request, token_number, pk):
+    form = Send_info_and_vitals_to_doc_Form()
+    patient = get_object_or_404(Patients, pk=pk)
+    token = token_number
+    context = {'form': form, 'token': token, 'patient': patient}
+    return render(request, 'opd/send_info_doc.html', context)
+
+
+################### TRACKING APPOINTMENT HISTORY OF INDIVIDUAL PATIENTS #########################
 def track_appointment(request, pk, appt_type):
     if appt_type == 'tra_to_doc':
         all_appointments = Appointments_To_Doctor.objects.filter(patient_id=pk)
@@ -130,6 +157,8 @@ def delete_appointment(request, token_number, appt_type):
 
 
 #########################   BOOK ALL APPOINTMENTS #####################
+
+
 
 @require_POST
 def book_appointment(request, appt_type):
@@ -177,15 +206,31 @@ def book_appointment(request, appt_type):
             form = search_patient_form()
             context = {"form": form}
             return render(request, "opd/dashboard.html", context)
+@require_POST
+def send_info(request):
+    form = Send_info_and_vitals_to_doc_Form(request.POST)
+    if form.is_valid():
+        token_number = form.cleaned_data.get('token_number')
+        form.save()
+
+        item = get_object_or_404(Send_Info_To_Opd, token_number=token_number)
+        item.status = True
+        item.save()
+
+        messages.success(request, f"Success!  Patients' info sent.")
+        form = search_patient_form()
+        context = {"form": form}
+        return redirect("opd:opd_dashboard")
+
 
 
 
 
 
 ######################## OPD DASHBOARD ###################
-# Create your views here.
 @login_required
 def opd_dashboard(request):
+
     # Retrieve the search text from the GET parameters
     search_text = request.GET.get("search", "")
 
@@ -241,8 +286,13 @@ def opd_dashboard(request):
         raise PermissionDenied("Invalid search criteria")
 
     # Handle case where the form is not valid or no search query is provided
+    all_info_from_reception = Send_Info_To_Opd.objects.filter(status=False)
     return render(
-        request, "opd/dashboard.html", {"form": form, "search_text": search_text}
+        request, "opd/dashboard.html", {"form": form, "search_text": search_text, 'all_info_from_reception':all_info_from_reception}
     )
 
 #  this function only displays the form
+def receive_info(request):
+    all_info_from_reception = Send_Info_To_Opd.objects.filter(status=False)
+    context = {"all_info_from_reception": all_info_from_reception}
+    return render(request, 'opd/receive_info_fro_rec.html', context)

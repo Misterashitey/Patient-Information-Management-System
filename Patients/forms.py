@@ -5,7 +5,7 @@ from .models import Patients, Medical_Record
 class Add_patient_form(forms.ModelForm):
     class Meta:
         model = Patients
-        fields = ['name', 'age', 'gate_of_birth', 'phone', 'email', 'gender', 'address']
+        fields = ['name', 'gate_of_birth', 'phone', 'email', 'gender', 'mode_of_payment','address']
 
 class Diagnoses_observations_medication_form(forms.ModelForm):
     class Meta:

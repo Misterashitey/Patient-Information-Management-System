@@ -1,6 +1,6 @@
 from django.contrib import admin
 from .models import Receptionists
-from .models import Appointments_To_Doc, Appointments_To_Opd
+from .models import Appointments_To_Doc, Appointments_To_Opd, Send_Info_To_Opd
 
 
 # Appointments From receptionists To Opd
@@ -14,6 +14,10 @@ class Appointments_To_OpdAdmin(admin.ModelAdmin):
 class Appointments_To_DocAdmin(admin.ModelAdmin):
     list_display = ["patient_name", "status", "appointment_date", "doc_person"]
     raw_id_fields = ['doc_person']
+
+@admin.register(Send_Info_To_Opd)
+class Send_Info_To_OpdAdmin(admin.ModelAdmin):
+    list_display = ["patient", "mode_of_payment", "status"]
 
 
 

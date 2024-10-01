@@ -74,6 +74,37 @@ class Opd(models.Model):
         return self.opd_user.is_active
 
 
+######################## Send info to doctor model ############################
+class Send_info_and_vitals_to_doc(models.Model):
+    # select consulting Room
+    consulting_room = models.PositiveIntegerField()
+    # status
+    status = models.BooleanField(default=False)
+    created = models.DateTimeField(auto_now_add=True, blank=True)
+    # vitals
+    blood_pressure = models.CharField(max_length=222, default='')
+    body_temperature = models.CharField(max_length=222, default='')
+    heart_rate = models.CharField(max_length=222, default='')
+    respiratory_rate = models.CharField(max_length=222, default='')
+    weight = models.CharField(max_length=222, default='')
+
+    # personal data
+    mode_of_payment = models.CharField(max_length=222, blank=True, null=True)
+    patient_id = models.CharField(
+        max_length=222, blank=True, null=True
+    )  # auto Generated
+    patient_name = models.CharField(max_length=222, default='')
+    phone = models.CharField(max_length=10)
+    email = models.EmailField(unique=False, blank=True, null=True)
+    address = models.TextField(max_length=222, blank=True, null=True)
+
+
+    gender = models.CharField(max_length=222,  blank=True, null=True)
+
+
+    token_number = models.CharField(
+        max_length=222, blank=True, null=True
+    )  # auto generated
 
 
 

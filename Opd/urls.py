@@ -5,11 +5,17 @@ app_name = 'Opd'
 
 
 urlpatterns = [
-
+    path('display_form_to_send_to_doc/<uuid:token_number>/<int:pk>/', views.display_form_to_send_to_doc, name='display_form_to_send_to_doc'),
     # FETCH APP APPOINTMENTS
     path('fetch_appointments/<str:appt_type>/', views.fetch_appointments, name='fetch_appointments'),
+
+    # receive info
+    path("receive_info", views.receive_info, name='receive_info'),
+
     # PRIMARY
     path("dashboard/", views.opd_dashboard, name="opd_dashboard"),
+
+    path("send_info/", views.send_info, name='send_info'),
 
     # APPOINTMENT TO COMPLETE
     path('click_to_complet/<uuid:token_number>/<str:appt_type>/', views.click_to_complete, name="click_to_complete"),
@@ -54,5 +60,7 @@ urlpatterns = [
     path('delete_appointment/<uuid:token_number>/<str:appt_type>',
          views.delete_appointment,
          name='delete_appointment'),
+
+
 
 ]

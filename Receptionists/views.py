@@ -13,7 +13,8 @@ from weasyprint import HTML
 import uuid
 from django.views.decorators.http import require_POST
 from .forms import Book_appt_To_Doc_form, Book_appt_To_Opd_form
-from .models import Appointments_To_Opd, Appointments_To_Doc
+from .models import Appointments_To_Opd, Appointments_To_Doc, Send_Info_To_Opd
+
 
 
 def generate_uuid():
@@ -295,3 +296,22 @@ def appointment_details(request, token_number, appt_type):
 
             context = {"doc_person":doc_person, "appointment": appointment}
             return render(request, 'receptionists/appt_to_doc_detail.html', context)
+
+
+def send_info_to_opd(request, pk):
+    patient = get_object_or_404(Patients, pk=pk)
+
+    Send_Info_To_Opd.objects.create(
+        patient=patient,
+        mode_of_payment=patient.mode_of_payment,
+        patient_id = patient.patient_id,
+        phone =patient.phone,
+        token_number=generate_uuid()
+
+
+
+
+    )
+    messages.success(request, f"Success! Appointment booked")
+    return redirect('receptionists:receptionists_dashboard')
+

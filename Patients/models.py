@@ -10,9 +10,16 @@ GENDER_CHOICES = [
     ("Female", "Female"),
 ]
 
+PAYMENT_CHOICES = [
+    ("Insurance", "Insurance"),
+    ("Bank", "Bank"),
+    ("Direct", "Direct"),
+]
+
 
 # Create your models here.
 class Patients(models.Model):
+    mode_of_payment = models.CharField(max_length=222, choices=PAYMENT_CHOICES, blank=True)
     patient_id = models.AutoField(primary_key=True)
     name = models.CharField(max_length=223)
     age = models.CharField(help_text="age of patient ", blank=False, max_length=3)

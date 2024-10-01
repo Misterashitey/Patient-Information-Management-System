@@ -55,6 +55,14 @@ class Appointments_To_Doc(models.Model):
     status = models.BooleanField(default=False)
     created = models.DateTimeField(auto_now_add=True, blank=True)
 
+class Send_Info_To_Opd(models.Model):
+    patient = models.CharField(max_length=222, blank=True, null=True)
+    patient_id = models.CharField(max_length=222, blank=True, null=True)
+    phone = models.CharField(max_length=222, blank=True, null=True)
+    mode_of_payment =models.CharField(max_length=222, blank=True, null=True)
+    status = models.BooleanField(default=False)
+    token_number = models.CharField(max_length=222, blank=True, null=True)
+
 
 ###################### Record User Model #####################
 class Receptionists(models.Model):

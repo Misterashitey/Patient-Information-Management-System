@@ -20,6 +20,7 @@ class Book_appt_To_Doc_form(forms.ModelForm):
         }
 
 
+
 ################# SEARCH PATIENT FORM (on dashboard) ####################
 patient_choice = (
     ('name', 'Name'), ('identification_number', 'ID')

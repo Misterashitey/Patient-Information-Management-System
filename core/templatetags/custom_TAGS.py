@@ -1,6 +1,6 @@
 
 from django import template
-from Receptionists.models import Appointments_To_Opd, Appointments_To_Doc
+from Receptionists.models import Appointments_To_Opd, Appointments_To_Doc, Send_Info_To_Opd
 from Opd.models import Appointments_To_Doctor
 from Patients.models import Medical_Record
 from Doctors.models import Drugs_To_Pharmacy
@@ -16,6 +16,11 @@ def appts_from_records_to_opd(context):
     all_appts = Appointments_To_Opd.objects.filter(opd_person__opd_user=request.user, status=False)
     num_appt_records_to_opd = all_appts.count()
     return num_appt_records_to_opd
+
+@register.simple_tag()
+def info_to_opd():
+    all_info_to_opd = Send_Info_To_Opd.objects.filter( status=False)
+    return all_info_to_opd.count()
 
 
 

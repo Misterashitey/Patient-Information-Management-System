@@ -22,6 +22,9 @@ urlpatterns = [
         name="book_appointment",
     ),
 
+    # send info to opd
+    path("send_info_to_opd/<int:pk>", views.send_info_to_opd, name="send_info_to_opd"),
+
     # TRACK INDIVIDUAL APPOINTMENT HISTORY
     path('track_appointment/<int:pk>/<str:appt_type>/',
          views.track_appointment,
