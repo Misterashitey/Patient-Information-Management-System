@@ -74,7 +74,7 @@
                             <ul class="pagination justify-content-center export-pagination"></ul>
                         </nav>
                     {% else %}
-                        <p>No patients found matching your search.</p>
+                    
                     {% endif %}
                 </div>
             </div>
@@ -94,7 +94,7 @@
                                     <tr>
                                         <th>Patient ID</th>
                                         <th>Patient Name</th>
-                                        <th>Age</th>
+                                       
                                         <th>Phone</th>
                                     </tr>
                                 </thead>
@@ -107,7 +107,7 @@
                                                     {{ single_patient.name | title }}
                                                 </a>
                                             </td>
-                                            <td>{{ single_patient.age }}</td>
+                                            
                                             <td>{{ single_patient.phone }}</td>
                                         </tr>
                                     {% endfor %}

@@ -86,3 +86,8 @@ def receive_info(request):
     all_info_from_doc = Drugs_To_Pharmacy.objects.filter(status=False)
     context = {"all_info_from_doc": all_info_from_doc}
     return render(request, 'pharmacists/receive_info_fro_doc.html', context)
+
+
+def drug_list(request):
+
+    return render(request, 'pharmacists/drug_list.html')

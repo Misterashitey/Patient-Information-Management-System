@@ -1,0 +1,124 @@
+
+
+{% extends 'base/base_pharmacists.html' %}
+
+{% block content %}
+	
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacy Drug List</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 18px;
+            text-align: left;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Pharmacy Unit Drug List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Drug Name</th>
+                <th>Category</th>
+                <th>Dosage</th>
+                <th>Availability</th>
+                <th>Price (GH₵)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Paracetamol</td>
+                <td>Pain Reliever</td>
+                <td>500 mg</td>
+                <td>In Stock</td>
+                <td>5</td>
+            </tr>
+            <tr>
+                <td>Amoxicillin</td>
+                <td>Antibiotic</td>
+                <td>250 mg</td>
+                <td>In Stock</td>
+                <td>8</td>
+            </tr>
+            <tr>
+                <td>Aspirin</td>
+                <td>Anti-Inflammatory</td>
+                <td>300 mg</td>
+                <td>Out of Stock</td>
+                <td>4</td>
+            </tr>
+            <tr>
+                <td>Ibuprofen</td>
+                <td>Pain Reliever</td>
+                <td>200 mg</td>
+                <td>In Stock</td>
+                <td>6</td>
+            </tr>
+            <tr>
+                <td>Metformin</td>
+                <td>Anti-Diabetic</td>
+                <td>500 mg</td>
+                <td>In Stock</td>
+                <td>10</td>
+            </tr>
+            <tr>
+                <td>Ciprofloxacin</td>
+                <td>Antibiotic</td>
+                <td>500 mg</td>
+                <td>In Stock</td>
+                <td>12</td>
+            </tr>
+            <tr>
+                <td>Losartan</td>
+                <td>Antihypertensive</td>
+                <td>50 mg</td>
+                <td>In Stock</td>
+                <td>15</td>
+            </tr>
+            <tr>
+                <td>Atorvastatin</td>
+                <td>Cholesterol-Lowering</td>
+                <td>20 mg</td>
+                <td>Out of Stock</td>
+                <td>18</td>
+            </tr>
+            <tr>
+                <td>Furosemide</td>
+                <td>Diuretic</td>
+                <td>40 mg</td>
+                <td>In Stock</td>
+                <td>9</td>
+            </tr>
+            <tr>
+                <td>Hydroxychloroquine</td>
+                <td>Antimalarial</td>
+                <td>200 mg</td>
+                <td>In Stock</td>
+                <td>20</td>
+            </tr>
+            
+            
+        </tbody>
+    </table>
+
+</body>
+
+{% endblock %}

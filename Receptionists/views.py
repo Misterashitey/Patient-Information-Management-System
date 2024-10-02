@@ -314,6 +314,6 @@ def send_info_to_opd(request, pk):
 
 
     )
-    messages.success(request, f"Success! Appointment booked")
+    messages.success(request, f"Success! Info Sent.")
     return redirect('receptionists:receptionists_dashboard')
 
